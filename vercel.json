@@ -1,0 +1,33 @@
+{
+  "functions": {
+    "api/bot.py": {
+      "maxDuration": 10,
+      "runtime": "python@3.11"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/bot.py"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET,POST,OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type, x-telegram-bot-api-secret-token"
+        }
+      ]
+    }
+  ]
+}
